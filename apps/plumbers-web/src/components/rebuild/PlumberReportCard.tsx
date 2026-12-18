@@ -1,3 +1,4 @@
+import { referralUrl } from "@/lib/outbound-url";
 import Link from "next/link";
 import type { SynthesizedPlumber } from "@/lib/plumber-data";
 import { businessProfilePath } from "@/config/plumbing-routes";
@@ -172,7 +173,7 @@ export default function PlumberReportCard({
           {p.website && (
             <a
               className="ext"
-              href={p.website}
+              href={referralUrl(p.website)}
               rel={sponsored ? "sponsored noopener nofollow" : "noopener nofollow"}
               target="_blank"
             >

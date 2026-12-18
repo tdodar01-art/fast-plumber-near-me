@@ -1,5 +1,6 @@
 "use client";
 
+import { referralUrl } from "@/lib/outbound-url";
 import { PhoneIcon } from "../icons";
 
 /**
@@ -52,7 +53,7 @@ export default function ProfileCtas({
       {website && (
         <a
           className="site-btn"
-          href={website}
+          href={referralUrl(website)}
           target="_blank"
           rel="nofollow noopener"
           onClick={() => track("website")}
