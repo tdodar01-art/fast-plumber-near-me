@@ -238,7 +238,13 @@ async function main() {
       (existing.city_rank && !fd.city_rank) ||
       (existing.decision && !fd.decision);
 
+    // A corrected address (e.g. an owner-requested update) must publish even
+    // when nothing else on the listing changed.
+    const hasAddressChange =
+      !!fd.address?.full && fd.address.full !== existing.address;
+
     if (
+      !hasAddressChange &&
       !isNewer &&
       !hasBBB &&
       !hasNewSynthesis &&
@@ -547,6 +553,10 @@ function mergeFirestoreData(existing, fd, reviews) {
     state: fd.address?.state ?? existing.state,
     placeId: existing.placeId,
   });
+
+  // Street address — Firestore is the source of truth, so corrections made
+  // there must reach existing entries, not just newly-added ones.
+  if (fd.address?.full) existing.address = fd.address.full;
 
   // serviceCities — always take Firestore's version if it exists
   if (fd.serviceCities && fd.serviceCities.length > 0) {
