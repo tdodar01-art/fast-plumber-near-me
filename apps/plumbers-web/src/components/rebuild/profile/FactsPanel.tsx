@@ -1,3 +1,4 @@
+import { referralUrl } from "@/lib/outbound-url";
 import type { SynthesizedPlumber } from "@/lib/plumber-data";
 import type { HoursRow, NearbyMarketLink } from "@/lib/profile-dossier";
 import { formatPhone, telHref } from "@/lib/report-card";
@@ -51,7 +52,7 @@ export default function FactsPanel({
         <div className="frow">
           <span className="k">Website</span>
           <span className="v">
-            <a href={p.website} rel="nofollow noopener" target="_blank">
+            <a href={referralUrl(p.website)} rel="nofollow noopener" target="_blank">
               {websiteHost(p.website)} ↗
             </a>
           </span>

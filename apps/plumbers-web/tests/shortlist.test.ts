@@ -177,3 +177,41 @@ test("fair-dealing eligibility requires positive, attributed evidence rather tha
     0,
   );
 });
+
+test("fair dealing recognizes clear-pricing phrasings but not price-beating alone", () => {
+  const quote = (review_id: string) => ({
+    review_id,
+    quote: "The estimate was clear.",
+    author_name: review_id,
+    source: "google",
+    published_at: "2026-10-01",
+    rating: 5,
+  });
+  const withClaim = (text: string) =>
+    shortlistData({
+      placeId: "p",
+      name: "P",
+      reviews: [],
+      evidence_quotes: [quote("a"), quote("b")],
+      synthesis: {
+        strengthsEvidence: [{ text, supporting_review_ids: ["a", "b"] }],
+      },
+    } as unknown as SynthesizedPlumber).fairDealing.length;
+  for (const text of [
+    "Pricing transparency cited in 4 of 12 reviews",
+    "Written estimates before work starts",
+    "Explained everything and no hidden charges",
+    "Sewer work completed at a reasonable price",
+    "Final bill came in under the estimate",
+    "Walks customers through repair options before starting",
+  ]) {
+    assert.equal(withClaim(text), 1, text);
+  }
+  for (const text of [
+    "20% under big-company quotes on a water-heater bundle",
+    "One quote came in at 1/4 the cost of two other companies",
+    "Same-day response on weekends",
+  ]) {
+    assert.equal(withClaim(text), 0, text);
+  }
+});

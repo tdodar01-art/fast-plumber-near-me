@@ -1,3 +1,4 @@
+import { cleanWebsiteUrl } from "@/lib/outbound-url";
 import fs from "fs";
 import { Timestamp } from "firebase/firestore";
 import path from "path";
@@ -184,6 +185,9 @@ function loadData(): SynthesizedData {
       state: p.state,
       placeId: p.placeId,
     });
+    // Drop the owner's own campaign tags (utm_*, gclid, …) so schema sameAs
+    // and outbound links carry the business's real URL.
+    p.website = cleanWebsiteUrl(p.website);
     if (p.synthesis) scrubSynthesis(p.synthesis);
   }
   cachedData = parsed;

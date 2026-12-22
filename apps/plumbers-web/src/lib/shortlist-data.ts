@@ -7,6 +7,27 @@ import {
   newestReviewLabel,
   sourceLabel,
 } from "./report-card";
+/**
+ * Phrasings that describe fair dealing (the shortlist promise): honest advice,
+ * no pressure, and pricing the customer could see coming — clear or written
+ * estimates, no hidden charges, a bill that matched the quote, options
+ * explained before work starts. "Cheaper than a competitor" alone is NOT fair
+ * dealing and deliberately does not match. The evidence bar is unchanged: a
+ * matching claim still needs two distinct attributed 4★+ quotes.
+ */
+const FAIR_DEALING_RE = new RegExp(
+  [
+    "upfront|up.front|no.up.?sell|no.pressure|honest|transparen|fair pric",
+    "repair.{0,25}replac",
+    "no.(hidden|surprise).{0,3}(charge|fee|cost|pric)|no.surprises?\\b",
+    "(fair|reasonabl[ey]|clear|written|detailed|accurate).{0,6}(pric|quote|estimate|rate|cost)",
+    "(came|coming|comes) in (at|under|below).{0,14}(quote|estimate)",
+    "(stuck to|honou?red|matched).{0,14}(quote|estimate)",
+    "options.{0,25}before",
+  ].join("|"),
+  "i",
+);
+
 /** Keep review bodies and private data out of the client payload. */
 export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
   const concerns = [
@@ -40,12 +61,10 @@ export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
     (p.synthesis?.strengthsEvidence ?? [])
       .filter(
         (c) =>
-          !/dishonest|not.{0,12}(honest|transparent|upfront|fair)/i.test(
+          !/dishonest|not.{0,12}(honest|transparent|upfront|fair)|lack.{0,12}transparen/i.test(
             c.text,
           ) &&
-          /upfront|up.front|no.up.?sell|no.pressure|honest|transparent|fair pric|repair.{0,25}replac/i.test(
-            c.text,
-          ),
+          FAIR_DEALING_RE.test(c.text),
       )
       .flatMap((c) => c.supporting_review_ids ?? []),
   );
@@ -53,6 +72,7 @@ export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
     Array.from(quotes.values()),
     claimIds,
   );
+
   const repeatedSalesConcern = [
     ...(p.synthesis?.redFlagsEvidence ?? []),
     ...(p.synthesis?.weaknessesEvidence ?? []),

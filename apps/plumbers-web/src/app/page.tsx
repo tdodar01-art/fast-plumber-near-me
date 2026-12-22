@@ -9,7 +9,7 @@ import { absoluteUrl } from "@/config/plumbing-routes";
 import { organizationLd, webSiteLd, jsonLdString } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Who Should You Call? | Fast Plumber Near Me",
+  title: "Plumber Recommendations by City | Fast Plumber Near Me",
   description:
     "Find a plumber for your problem. Compare curated suggestions, review evidence, and pricing concerns, then call directly. Free, with no lead auction.",
   alternates: { canonical: absoluteUrl() },
