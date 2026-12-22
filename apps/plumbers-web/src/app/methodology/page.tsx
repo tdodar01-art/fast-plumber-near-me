@@ -67,7 +67,7 @@ export default function MethodologyPage() {
         </p>
         <p className="stamp">
           <em>
-            Last updated: October 23, 2026. This page changes when our process
+            Last updated: December 22, 2026. This page changes when our process
             does.
           </em>
         </p>

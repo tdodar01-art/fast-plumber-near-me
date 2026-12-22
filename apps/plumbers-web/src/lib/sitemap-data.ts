@@ -67,8 +67,8 @@ export function staticUrls(): SitemapUrl[] {
     urls.push({ loc: absoluteUrl(p) });
   }
 
-  for (const guide of HIRING_GUIDES) urls.push({ loc: absoluteUrl(`/guides/${guide.slug}`), lastmod: "2026-10-23" });
-  urls.push({ loc: absoluteUrl("/guides"), lastmod: "2026-10-23" }, { loc: absoluteUrl("/partners"), lastmod: "2026-10-23" });
+  for (const guide of HIRING_GUIDES) urls.push({ loc: absoluteUrl(`/guides/${guide.slug}`), lastmod: "2026-12-22" });
+  urls.push({ loc: absoluteUrl("/guides"), lastmod: "2026-12-22" }, { loc: absoluteUrl("/partners"), lastmod: "2026-12-22" });
 
   // Hand-written blog posts (real updatedAt).
   for (const post of BLOG_POSTS) {

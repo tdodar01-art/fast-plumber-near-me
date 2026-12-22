@@ -3,29 +3,24 @@ import { addDoc, collection, Timestamp } from "firebase/firestore";
 import { db, isConfigured } from "@/lib/firebase";
 import { SITE_ORIGIN, SITE_ORIGIN_APEX } from "@/config/plumbing-routes";
 import { FUNNEL_EVENTS } from "@/lib/funnel";
-import { checkOrigin, checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimit } from "@/lib/rate-limit";
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
-  if (
-    process.env.NODE_ENV !== "development" &&
-    origin &&
-    origin !== SITE_ORIGIN &&
-    origin !== SITE_ORIGIN_APEX
-  )
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  const blocked = checkOrigin(request) ?? checkRateLimit(request);
-  if (blocked) return blocked;
-  if (!isConfigured || !db)
-    return NextResponse.json({ error: "Unavailable" }, { status: 503 });
+  const allowed = new Set([SITE_ORIGIN, SITE_ORIGIN_APEX]);
+  if (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL) allowed.add(`https://${process.env.VERCEL_URL}`);
+  if (process.env.NODE_ENV !== "development" && (!origin || !allowed.has(origin))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const limited = checkRateLimit(request);
+  if (limited) return limited;
   try {
     if (Number(request.headers.get("content-length")) > 2048)
       return NextResponse.json({ error: "Too large" }, { status: 413 });
     const text = await request.text();
     if (text.length > 2048)
       return NextResponse.json({ error: "Too large" }, { status: 413 });
-    const d = JSON.parse(text);
+    let d;
+    try { d = JSON.parse(text); } catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
     if (
-      !FUNNEL_EVENTS.includes(d.event) ||
+      !d || typeof d !== "object" || Array.isArray(d) || !FUNNEL_EVENTS.includes(d.event) ||
       typeof d.market !== "string" ||
       !/^[a-z]{2}\/[a-z0-9-]{1,80}$/.test(d.market) ||
       (d.job !== undefined &&
@@ -38,6 +33,8 @@ export async function POST(request: NextRequest) {
     ) {
       return NextResponse.json({ error: "Invalid event" }, { status: 400 });
     }
+    if (process.env.VERCEL_ENV !== "production") return NextResponse.json({ success: true, recorded: false });
+    if (!isConfigured || !db) return NextResponse.json({ error: "Unavailable" }, { status: 503 });
     await addDoc(collection(db, "plumberEngagement"), {
       schemaVersion: 1,
       engagementType: d.event,
@@ -52,7 +49,7 @@ export async function POST(request: NextRequest) {
       selfReported: d.event.startsWith("contact_"),
       createdAt: Timestamp.now(),
     });
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, recorded: true });
   } catch {
     return NextResponse.json(
       { error: "Unable to record event" },

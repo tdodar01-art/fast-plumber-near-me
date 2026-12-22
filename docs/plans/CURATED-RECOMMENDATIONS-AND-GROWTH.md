@@ -91,3 +91,13 @@ Prepared `../editorial/EVIDENCE-WORKFLOW.md` and reusable customer-job and busin
 - Sixth step revised per user: deepen existing-review curation, with source-gap auditing, rather than depending on interviews. Read-only live Firestore check confirms zero cached MPT reviews; recommendation remains withheld pending usable source evidence, with no negative verdict inferred. No paid scraping, workflow reactivation or scoring mutation launched.
 
 A live local API/database write smoke check succeeded using the `internal-qa` label, excluded from dashboard customer-event counts. Tests and build/deployment results for this growth batch are recorded in its PR.
+
+## Release review — December 22, 2026
+
+The October batch was preserved in commit a38c819, then merged with production d1a7e9b, retaining owner corrections, outbound-link hygiene, social-image robots access, and production's broader fair-dealing vocabulary. Production remains unchanged by this review.
+
+The same-data/same-clock audit (`scripts/compare-curation.ts`) reproduces the historical 99-market launch versus 18-market preserved batch. Source-text support remains the release rule; legitimate written-estimate and no-hidden-charge phrasings now work. Current as-of results and per-market differences appear in `../audits/2026-12-22-curation-rule-comparison.md`. Exclusions reflect insufficient available supporting excerpts, not a finding against a business. Differently named reviewers are not independently verified people. Existing freshness is a build-time check of the newest attributed excerpt, not proof every supporting account is recent.
+
+All telemetry persistence is disabled outside Vercel's production environment. Preview reports explicitly say they are not saved, and preview call clicks do not write lead events from the curated component. No production rules, records, deployment, or outbound messaging are changed. The admin report remains a bounded event sample with no individual visitor attribution or verified conversion claim.
+
+The ten-market briefs use the same existing review evidence and shared businesses in nearby markets. They are a decision-support enhancement, not ten new source investigations. Three national hiring guides and a printable checklist are prepared for review, with revised dates rather than claiming they were published in October. The earlier interview templates remain optional internal assets; existing-review curation is the operating model.

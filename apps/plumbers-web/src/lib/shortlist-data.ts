@@ -30,6 +30,11 @@ const FAIR_DEALING_RE = new RegExp(
 
 /** Keep review bodies and private data out of the client payload. */
 export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
+  return shortlistDataAt(p, Date.now());
+}
+
+/** Frozen-clock entry point for reproducible evidence audits. */
+export function shortlistDataAt(p: SynthesizedPlumber, now: number): ShortlistCandidate {
   const concerns = [
     ...(p.synthesis?.redFlags ?? []),
     ...(p.synthesis?.weaknesses ?? []),
@@ -97,7 +102,6 @@ export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
     0,
     ...Array.from(quotes.values()).map((q) => Date.parse(q.published_at!)),
   );
-  const now = Date.now();
   return {
     active: p.businessStatus === "OPERATIONAL",
     // Evaluated server-side and serialized, keeping hydration deterministic.

@@ -21,6 +21,7 @@ export function trackFunnel(
     businessId?: string;
   },
 ) {
+  if (!["www.fastplumbernearme.com", "fastplumbernearme.com"].includes(window.location.hostname)) return Promise.resolve(false);
   const ref =
     new URLSearchParams(window.location.search).get("utm_source") ?? "";
   let source = /^[a-z0-9_-]{1,40}$/i.test(ref) ? ref : "";
@@ -45,6 +46,6 @@ export function trackFunnel(
     body: JSON.stringify({ event, ...context, source }),
     keepalive: true,
   })
-    .then((r) => r.ok)
+    .then(async (r) => r.ok && (await r.json()).recorded === true)
     .catch(() => false);
 }

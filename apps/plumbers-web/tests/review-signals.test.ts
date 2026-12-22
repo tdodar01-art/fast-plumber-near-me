@@ -67,3 +67,14 @@ test("job matching resolves legacy service keys without double-counting overlapp
   assert.equal(counts["sump-pump"], 2);
   assert.equal(counts["water-heater"], 0);
 });
+
+test("no hidden charges is positive evidence while actual surprise fees and unfair pricing are not", () => {
+  const ids = new Set(["a", "b"]);
+  assert.equal(supportedReviewReasons([q("a", "No hidden fees on my job."), q("b", "A written estimate before starting.")], ids).length, 1);
+  for (const text of ["Unfair price", "The price was not fair", "No clear estimate", "Fair price but hidden fees were added", "The quote was unclear"]) {
+    assert.deepEqual(supportedReviewReasons([q("a", text), q("b", "A fair price")], ids), [], text);
+  }
+});
+test("anonymous or missing reviewer names cannot establish two attributed accounts", () => {
+  for (const name of ["", "Anonymous", "Unknown"]) assert.deepEqual(supportedReviewReasons([q("a", "Fair price", name), q("b", "Fair price")], new Set(["a", "b"])), []);
+});

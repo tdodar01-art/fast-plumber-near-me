@@ -40,7 +40,7 @@ export default async function Guide({
         <h1>{g.title}</h1>
         <p className="lede">{g.intro}</p>
         <p className="stamp">
-          Fast Plumber Near Me · Published October 23, 2026 · Consumer hiring
+          Fast Plumber Near Me · Prepared December 22, 2026 · Consumer hiring
           guidance
         </p>
         {g.sections.map((s) => (

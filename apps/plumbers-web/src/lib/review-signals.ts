@@ -4,9 +4,13 @@ import type { EvidenceQuote } from "./decision-engine";
 const signals = [
   {
     summary:
-      "Customers describe clear estimates or explanations of pricing before work.",
+      "Customers describe clear estimates, pricing explanations, or a bill matching the quote.",
     match:
-      /(?:up.?front|clear|explain|before|match).{0,65}(?:pric|cost|quot|estimate)|(?:pric|cost|quot|estimate).{0,65}(?:clear|explain|before|match)/i,
+      /(?:up.?front|clear|explain|before|match|written|detailed|accurate|honou?red|stuck to).{0,65}(?:pric|cost|quot|estimate)|(?:pric|cost|quot|estimate).{0,65}(?:clear|explain|before|match)/i,
+  },
+  {
+    summary: "Customers report no hidden or surprise charges for their own jobs.",
+    match: /\b(?:no|without|never any)\s+(?:hidden|surprise).{0,12}(?:fee|charge|cost)/i,
   },
   {
     summary:
@@ -22,7 +26,7 @@ const signals = [
   },
 ];
 const negated =
-  /(?:no|not|wasn't|weren't|isn't|never|hardly|anything but)\s+(?:very\s+)?(?:fair|reasonable|clear|transparent|upfront)|hidden fees|surprise (?:fee|charge)|pressured|overcharg/i;
+  /\b(?:no|not|wasn't|weren't|isn't|never|hardly|anything but)\s+(?:very\s+)?(?:fair|reasonable|clear|transparent|upfront)\b|\b(?:unfair|unreasonable|unclear|pressured|overcharg)/i;
 export function supportedReviewReasons(
   quotes: EvidenceQuote[],
   claimIds: Set<string>,
@@ -31,7 +35,12 @@ export function supportedReviewReasons(
     (q) =>
       claimIds.has(q.review_id) &&
       (q.rating ?? 0) >= 4 &&
-      !negated.test(q.quote),
+      !!q.author_name?.trim() &&
+      !/^(anonymous|unknown|a google user)$/i.test(q.author_name.trim()) &&
+      !negated.test(q.quote) &&
+      !/(?:hidden|surprise).{0,12}(?:fee|charge|cost)/i.test(
+        q.quote.replace(/\b(?:no|without|never any)\s+(?:hidden|surprise).{0,12}(?:fee|charge|cost)s?/gi, "")
+      ),
   );
   const matched = available.filter((q) =>
     signals.some((signal) => signal.match.test(q.quote.replace(/\s+/g, " "))),

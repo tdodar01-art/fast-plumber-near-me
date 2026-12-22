@@ -211,7 +211,7 @@ export default async function MarketPage({ params }: Props) {
           </div>
         </header>
 
-        <CuratedShortlist marketKey={`${market.st}/${market.slug}`}
+        <CuratedShortlist recordOutcomes={process.env.VERCEL_ENV === "production"} marketKey={`${market.st}/${market.slug}`}
           candidates={allPlumbers.map(shortlistData)}
           city={market.name}
           state={market.st.toUpperCase()}

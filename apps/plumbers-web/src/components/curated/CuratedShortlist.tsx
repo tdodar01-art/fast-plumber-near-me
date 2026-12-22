@@ -14,11 +14,13 @@ export default function CuratedShortlist({
   city,
   state,
   marketKey,
+  recordOutcomes = false,
 }: {
   candidates: ShortlistCandidate[];
   city: string;
   state: string;
   marketKey: string;
+  recordOutcomes?: boolean;
 }) {
   const [contacted, setContacted] = useState<ShortlistCandidate | null>(null);
   const [sendingReport, setSendingReport] = useState(false);
@@ -83,6 +85,7 @@ export default function CuratedShortlist({
     setReported(false);
     setReportError(false);
     trackFunnel("call_intent", { market: marketKey, job, businessId: p.id });
+    if (!recordOutcomes) return;
     fetch("/api/track-lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -334,7 +337,7 @@ export default function CuratedShortlist({
               Optional feedback about this call. These are customer reports, not
               confirmed outcomes.
             </p>
-            {reported ? (
+            {!recordOutcomes ? <p>Preview: feedback is not saved.</p> : reported ? (
               <p>
                 Thank you. Your report helps us understand whether the shortlist
                 is useful.
