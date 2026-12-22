@@ -2,6 +2,10 @@
 
 October 23, 2026. Current product direction; supersedes the previous growth-first ingestion strategy. National scope is fixed.
 
+## Current scope clarification — October 23
+
+The user explicitly wants scalable curation of existing reviews. Customer interviews, firsthand job submissions and business-policy confirmation are optional enrichment, not dependencies or the primary growth engine. The sixth acquisition step is now deeper source-backed review analysis, including MPT if evidence exists; no invented firsthand story and no mandatory interview program. Public presentation leads with our interpretation and decision support, with supporting attribution available to inspect.
+
 ## Promise
 
 Find a good plumber for the right reasons: fair dealing, reliable work, clear estimates, repair advice without pressure. User's first-hand positive experience with MPT Plumbing Inc is the reference for the desired business behavior, not a blanket endorsement of its every service. Do not publish allegations about named competitors from conversation alone. Company size, ownership model, ad spend and star average are not proxies for integrity.
@@ -75,3 +79,25 @@ The initial preview had a legacy Plumber conversion type error. The follow-up la
 ## Evidence collection workflow — October 23
 
 Prepared `../editorial/EVIDENCE-WORKFLOW.md` and reusable customer-job and business-policy templates. They define attribution, consent, scope-matched estimate/bill comparison, source labels, moderation, privacy and corrections. MPT is the first pending case under the same national standard. This is an internal collection kit, not a live submission form or published endorsement; no external contact, Firestore writes or ranking changes performed.
+
+## Review-first growth implementation — October 23
+
+- Approved redesign merged through PR #12 and production Vercel deployment became Ready. Public homepage confirms the new curation experience.
+- Added bounded funnel event intake using the existing engagement collection, shortlist interactions, optional unverified call outcomes, referral-source session context and `/admin/funnel`. No persistent visitor ID or precise address in these events. Counts are event counts, not unique visitors or verified conversion rates; dashboard samples latest 2,000 engagement records.
+- Fixed a substantive recommendation defect: two resolvable citations did not necessarily support a model's whole fair-dealing claim. New shortlist reasons require the available positive excerpt text itself to describe relevant behavior across two differently named reviewers. The wording summarizes supported behavior rather than repeating unsupported model counts or promises. Review authenticity is not established by these checks. Current eligible general-shortlist markets decrease from 99 to 18; national directory remains intact.
+- Added evidence-derived decision briefs on ten existing market pages across five states. Nearby pages sometimes share a business; no claim of ten independent investigations. Read-only audit and exact cohort are recorded in `../audits/2026-10-23-curation-evidence.md`; rerun with `pnpm exec tsx scripts/audit-curation.ts` from the app directory.
+- Normalized legacy review-analysis job keys (for example toilet-repair/toilet) without summing overlapping counts.
+- Added three national hiring guides, internal market links, sitemap entries and a printable partner checklist/referral kit. The kit is ready to share; external outreach is not sent.
+- Sixth step revised per user: deepen existing-review curation, with source-gap auditing, rather than depending on interviews. Read-only live Firestore check confirms zero cached MPT reviews; recommendation remains withheld pending usable source evidence, with no negative verdict inferred. No paid scraping, workflow reactivation or scoring mutation launched.
+
+A live local API/database write smoke check succeeded using the `internal-qa` label, excluded from dashboard customer-event counts. Tests and build/deployment results for this growth batch are recorded in its PR.
+
+## Release review — December 22, 2026
+
+The October batch was preserved in commit a38c819, then merged with production d1a7e9b, retaining owner corrections, outbound-link hygiene, social-image robots access, and production's broader fair-dealing vocabulary. Production remains unchanged by this review.
+
+The same-data/same-clock audit (`scripts/compare-curation.ts`) reproduces the historical 99-market launch versus 18-market preserved batch. Source-text support remains the release rule; legitimate written-estimate and no-hidden-charge phrasings now work. Current as-of results and per-market differences appear in `../audits/2026-12-22-curation-rule-comparison.md`. Exclusions reflect insufficient available supporting excerpts, not a finding against a business. Differently named reviewers are not independently verified people. Existing freshness is a build-time check of the newest attributed excerpt, not proof every supporting account is recent.
+
+All telemetry persistence is disabled outside Vercel's production environment. Preview reports explicitly say they are not saved, and preview call clicks do not write lead events from the curated component. No production rules, records, deployment, or outbound messaging are changed. The admin report remains a bounded event sample with no individual visitor attribution or verified conversion claim.
+
+The ten-market briefs use the same existing review evidence and shared businesses in nearby markets. They are a decision-support enhancement, not ten new source investigations. Three national hiring guides and a printable checklist are prepared for review, with revised dates rather than claiming they were published in October. The earlier interview templates remain optional internal assets; existing-review curation is the operating model.

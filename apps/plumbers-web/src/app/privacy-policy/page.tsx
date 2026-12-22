@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
         <h2>1. Information We Collect</h2>
         <p>
           <b>For Homeowners:</b> When you use our directory, we may collect basic usage data such
-          as which city pages you visit and which plumber listings you interact with. We log
+          as which city pages you visit and which plumber listings you interact with. We record shortlist views, filter and comparison interactions, sharing, and optional call-outcome reports. These events retain market, job category, business identifier and a referral source label or referring hostname; they do not include a street address, full referring URL, or persistent visitor identifier. A source label may be retained in browser session storage so navigation within the site keeps its referral context. Call-outcome reports are unverified and optional. We also log
           click-to-call events to provide analytics to listed plumbers. We do not require you to
           create an account or provide personal information to use the directory.
         </p>

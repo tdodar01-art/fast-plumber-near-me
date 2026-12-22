@@ -21,6 +21,7 @@ import {
   isIndexableEmergencyMarket,
   isIndexablePlumber,
 } from "./indexable";
+import { HIRING_GUIDES } from "./hiring-guides";
 import { BLOG_POSTS } from "./blog-data";
 import { absoluteUrl, businessProfilePath } from "@/config/plumbing-routes";
 
@@ -65,6 +66,9 @@ export function staticUrls(): SitemapUrl[] {
   for (const p of ["/methodology", "/about", "/add-your-business", "/contact", "/privacy-policy", "/terms", "/blog"]) {
     urls.push({ loc: absoluteUrl(p) });
   }
+
+  for (const guide of HIRING_GUIDES) urls.push({ loc: absoluteUrl(`/guides/${guide.slug}`), lastmod: "2026-12-22" });
+  urls.push({ loc: absoluteUrl("/guides"), lastmod: "2026-12-22" }, { loc: absoluteUrl("/partners"), lastmod: "2026-12-22" });
 
   // Hand-written blog posts (real updatedAt).
   for (const post of BLOG_POSTS) {

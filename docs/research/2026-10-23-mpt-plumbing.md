@@ -31,3 +31,7 @@ Official verification entry point: https://dph.illinois.gov/data-statistics/publ
 ## Next editorial action
 
 Collect Tim's concrete job account, corroborate material details where available, then review the company against the same national standard as everyone else. Record quoted and final price, explained repair alternatives, pressure-free approval, punctuality and follow-through separately. Any first-hand endorsement must be attributed and must disclose the site owner's relationship. Do not bypass the evidence bar by changing a model score or fabricate a clean complaint history.
+
+## Review-first follow-up
+
+The user clarified that existing-review curation is the primary product; firsthand interviews are optional. A read-only Firestore query on October 23 against reviews.plumberId = ChIJO-mkwWgUD4gRNIMUtvw8tk8 returned zero cached review documents. The committed snapshot likewise lacks scored review evidence. Further source acquisition or recovery is needed before a review-based recommendation; no interview is required, no negative inference is warranted, and no paid scraping or synthesis was launched.

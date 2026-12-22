@@ -67,18 +67,21 @@ export default function MethodologyPage() {
         </p>
         <p className="stamp">
           <em>
-            Last updated: October 23, 2026. This page changes when our process
+            Last updated: December 22, 2026. This page changes when our process
             does.
           </em>
         </p>
 
         <section id="shortlist-standard">
+          <p>Our core product curates existing reviews into a recommendation and its limitations. Customer interviews and business confirmations are optional additions, not prerequisites for national coverage. Review patterns are not independent verification of workmanship, credentials or honesty.</p>
           <h2>The curated shortlist: fair dealing comes first</h2>
           <p>
             Our job-specific shortlist uses a stricter bar than the full
             directory: at least 10 analyzed reviews, three attributed evidence
-            quotes, and a fair-dealing claim supported by two distinct available
-            positive quotes. A business must be listed as operational, with
+            quotes, and fair-dealing evidence in two distinct available
+            positive quotes from differently named reviewers. The excerpt text itself must
+            describe clear pricing, fair costs, or avoiding extra sales pressure;
+            a model claim and citation IDs alone are insufficient. A business must be listed as operational, with
             attributed quote evidence from the past year. We look for clear
             estimates, honest pricing, repair advice, and no-pressure service.
           </p>

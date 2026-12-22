@@ -1,3 +1,5 @@
+import { normalizeJobEvidence } from "@/config/plumbing-job-evidence";
+import { supportedReviewReasons } from "./review-signals";
 import type { SynthesizedPlumber } from "./plumber-data";
 import type { ShortlistCandidate } from "./shortlist";
 import {
@@ -28,6 +30,11 @@ const FAIR_DEALING_RE = new RegExp(
 
 /** Keep review bodies and private data out of the client payload. */
 export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
+  return shortlistDataAt(p, Date.now());
+}
+
+/** Frozen-clock entry point for reproducible evidence audits. */
+export function shortlistDataAt(p: SynthesizedPlumber, now: number): ShortlistCandidate {
   const concerns = [
     ...(p.synthesis?.redFlags ?? []),
     ...(p.synthesis?.weaknesses ?? []),
@@ -55,18 +62,22 @@ export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
           quotes.has(id) && (!positive || (quotes.get(id)?.rating ?? 0) >= 4),
       ),
     ).size;
-  const fairDealing = (p.synthesis?.strengthsEvidence ?? [])
-    .filter(
-      (c) =>
-        cited(c, true) >= 2 &&
-        !/dishonest|not.{0,12}(honest|transparent|upfront|fair)|lack.{0,12}transparen/i.test(
-          c.text,
-        ) &&
-        FAIR_DEALING_RE.test(c.text),
-    )
-    .map((c) => c.text)
-    .filter((text) => !/_|themeCounts|[A-Za-z0-9]{20,}/.test(text))
-    .slice(0, 2);
+  const claimIds = new Set(
+    (p.synthesis?.strengthsEvidence ?? [])
+      .filter(
+        (c) =>
+          !/dishonest|not.{0,12}(honest|transparent|upfront|fair)|lack.{0,12}transparen/i.test(
+            c.text,
+          ) &&
+          FAIR_DEALING_RE.test(c.text),
+      )
+      .flatMap((c) => c.supporting_review_ids ?? []),
+  );
+  const fairDealing = supportedReviewReasons(
+    Array.from(quotes.values()),
+    claimIds,
+  );
+
   const repeatedSalesConcern = [
     ...(p.synthesis?.redFlagsEvidence ?? []),
     ...(p.synthesis?.weaknessesEvidence ?? []),
@@ -83,7 +94,7 @@ export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
     (p.scores?.review_count_used ?? 0) >= 10;
   const concern = concerns.find(
     (s) =>
-      !/themeCounts|reviewConsistency|[A-Za-z0-9_-]{20,}|not enough|insufficient|\w+_\w+|\w+=/i.test(
+      !/dimension|\d+\s*[/]\s*100|\d+.?\d*%|themeCounts|reviewConsistency|[A-Za-z0-9_-]{20,}|not enough|insufficient|\w+_\w+|\w+=/i.test(
         s,
       ),
   );
@@ -91,7 +102,6 @@ export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
     0,
     ...Array.from(quotes.values()).map((q) => Date.parse(q.published_at!)),
   );
-  const now = Date.now();
   return {
     active: p.businessStatus === "OPERATIONAL",
     // Evaluated server-side and serialized, keeping hydration deterministic.
@@ -109,11 +119,7 @@ export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
     is24Hour: p.is24Hour,
     verdict: p.decision?.verdict ?? null,
     score: p.synthesis?.score ?? 0,
-    services: Object.fromEntries(
-      Object.entries(p.synthesis?.servicesMentioned ?? {}).map(
-        ([key, value]) => [key, value?.count ?? 0],
-      ),
-    ),
+    services: normalizeJobEvidence(p.synthesis?.servicesMentioned ?? {}),
     concern: concern ?? null,
     updated: newestReviewLabel(p),
     fairDealing,

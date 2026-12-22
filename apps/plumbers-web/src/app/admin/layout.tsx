@@ -22,6 +22,7 @@ const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/plumbers", label: "Plumbers", icon: Wrench },
   { href: "/admin/cities", label: "Cities", icon: MapPin },
+  { href: "/admin/funnel", label: "Funnel", icon: Activity },
   { href: "/admin/leads", label: "Leads", icon: MousePointerClick },
   { href: "/admin/submissions", label: "Submissions", icon: ClipboardList },
   { href: "/admin/activity", label: "Activity", icon: Activity },

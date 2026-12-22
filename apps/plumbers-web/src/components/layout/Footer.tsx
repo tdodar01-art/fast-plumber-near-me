@@ -25,7 +25,8 @@ export default function Footer() {
           <Link href="/methodology#sponsored">How we make money</Link>
           <Link href="/about">About</Link>
           <Link href="/add-your-business">For plumbers</Link>
-          <Link href="/blog">Guides</Link>
+          <Link href="/guides">Hiring guides</Link>
+          <Link href="/partners">Share the checklist</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/privacy-policy">Privacy</Link>
