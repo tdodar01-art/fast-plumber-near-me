@@ -1,3 +1,4 @@
+import MarketEvidenceBrief from "@/components/curated/MarketEvidenceBrief";
 import CuratedShortlist from "@/components/curated/CuratedShortlist";
 import { shortlistData } from "@/lib/shortlist-data";
 import type { Metadata } from "next";
@@ -210,11 +211,13 @@ export default async function MarketPage({ params }: Props) {
           </div>
         </header>
 
-        <CuratedShortlist
+        <CuratedShortlist marketKey={`${market.st}/${market.slug}`}
           candidates={allPlumbers.map(shortlistData)}
           city={market.name}
           state={market.st.toUpperCase()}
         />
+
+<MarketEvidenceBrief marketKey={`${market.st}/${market.slug}`} city={market.name} candidates={allPlumbers.map(shortlistData)} />
 
 <p className="shortlist-afterhours"><a href="#job=any&urgency=after-hours">Need an after-hours option? Filter the shortlist →</a></p>
 

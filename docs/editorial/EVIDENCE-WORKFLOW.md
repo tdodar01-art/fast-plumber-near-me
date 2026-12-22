@@ -2,6 +2,10 @@
 
 Internal editorial workflow, October 23, 2026. Applies nationally. These documents are collection templates, not published business data or a live submission system.
 
+## Current priority
+
+The core product is curation of existing review evidence. These interview and policy templates are optional enrichment and do not block launch, national coverage or recommendations. Do not build an interview-dependent operating model.
+
 ## Start with a specific claim
 
 Open one dossier per business, matched by existing place ID, official website, phone and service area. Resolve conflicting identities before reviewing claims. Record evidence about a specific job, policy or credential; never use a single “verified company” label to imply everything has been checked.

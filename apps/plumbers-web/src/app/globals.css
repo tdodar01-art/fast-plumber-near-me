@@ -3268,3 +3268,22 @@ body {
 .curated-home .curated-final a {
   color: #193b38;
 }
+
+/* Hiring resources reuse the national editorial design. */
+.guide-links { margin: 24px 0; font-size: 15px; line-height: 1.8; }
+.guide-links a { text-decoration: underline; text-underline-offset: 3px; }
+.hiring-guide section, .partner-kit section { margin: 38px 0; }
+.outcome-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.outcome-actions button, .print-checklist { border: 1px solid #617b70; padding: 10px 16px; border-radius: 8px; cursor: pointer; background: #f6f5ec; color: #193b38; }
+.printable-checklist { border: 1px solid #b9c4b7; border-radius: 12px; padding: 24px; }
+@media print {
+  body:has(.partner-kit) header, body:has(.partner-kit) footer, .partner-kit > :not(.printable-checklist), .print-checklist { display: none !important; }
+  .partner-kit, .printable-checklist { padding: 0 !important; margin: 0 !important; max-width: none !important; border: 0; }
+  .printable-checklist { color: black; font-size: 12pt; }
+}
+
+.market-evidence-brief { padding: 28px; margin: 24px 0; background: #f4f3e9; border-radius: 14px; color: #193b38; }
+.market-evidence-brief h2 { font-size: clamp(24px, 3vw, 34px); line-height: 1.2; margin: 10px 0 18px; }
+.market-evidence-brief h3 { font-size: 21px; margin: 22px 0 10px; }
+.market-evidence-brief p { line-height: 1.7; margin: 12px 0; }
+.market-evidence-brief a { text-decoration: underline; text-underline-offset: 3px; }

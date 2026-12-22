@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import Link from "next/link";
+import { trackFunnel } from "@/lib/funnel";
 import {
   JOBS,
   getJob,
@@ -12,11 +13,18 @@ export default function CuratedShortlist({
   candidates,
   city,
   state,
+  marketKey,
 }: {
   candidates: ShortlistCandidate[];
   city: string;
   state: string;
+  marketKey: string;
 }) {
+  const [contacted, setContacted] = useState<ShortlistCandidate | null>(null);
+  const [sendingReport, setSendingReport] = useState(false);
+  const [reportError, setReportError] = useState(false);
+  const [reported, setReported] = useState(false);
+  const viewed = useRef(false);
   const [job, setJob] = useState("any");
   const [afterHours, setAfterHours] = useState(false);
   const [compare, setCompare] = useState(false);
@@ -36,6 +44,22 @@ export default function CuratedShortlist({
     [candidates, job, afterHours],
   );
   const selected = getJob(job);
+  useEffect(() => {
+    if (!viewed.current) {
+      trackFunnel("market_visit", { market: marketKey });
+      viewed.current = true;
+    }
+    const timer = setTimeout(
+      () =>
+        trackFunnel(picks.length ? "shortlist_shown" : "no_match", {
+          market: marketKey,
+          job,
+          count: picks.length,
+        }),
+      500,
+    );
+    return () => clearTimeout(timer);
+  }, [marketKey, job, afterHours, picks.length]);
   function resetFilters() {
     setJob("any");
     setAfterHours(false);
@@ -44,6 +68,7 @@ export default function CuratedShortlist({
     window.history.replaceState(null, "", "#job=any&urgency=planned");
   }
   function changeJob(value: string) {
+    trackFunnel("job_selected", { market: marketKey, job: value });
     setJob(value);
     setCompare(false);
     setCopied(false);
@@ -54,6 +79,10 @@ export default function CuratedShortlist({
     window.history.replaceState(null, "", `#${params}`);
   }
   function track(p: ShortlistCandidate) {
+    setContacted(p);
+    setReported(false);
+    setReportError(false);
+    trackFunnel("call_intent", { market: marketKey, job, businessId: p.id });
     fetch("/api/track-lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -74,6 +103,11 @@ export default function CuratedShortlist({
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
+      trackFunnel("shortlist_shared", {
+        market: marketKey,
+        job,
+        count: picks.length,
+      });
     } catch {
       setCopied(false);
     }
@@ -119,6 +153,7 @@ export default function CuratedShortlist({
             type="checkbox"
             checked={afterHours}
             onChange={(e) => {
+              trackFunnel("urgency_selected", { market: marketKey, job });
               setAfterHours(e.target.checked);
               setCompare(false);
               setCopied(false);
@@ -218,7 +253,15 @@ export default function CuratedShortlist({
             </p>
             <div>
               <button
-                onClick={() => setCompare(!compare)}
+                onClick={() => {
+                  if (!compare)
+                    trackFunnel("comparison_opened", {
+                      market: marketKey,
+                      job,
+                      count: picks.length,
+                    });
+                  setCompare(!compare);
+                }}
                 aria-expanded={compare}
               >
                 {compare ? "Close comparison" : "Compare these options"} ↗
@@ -283,6 +326,58 @@ export default function CuratedShortlist({
           )}
         </>
       )}
+      {contacted && (
+        <div className="call-prep" aria-live="polite">
+          <div>
+            <h3>Did you reach {contacted.name}?</h3>
+            <p>
+              Optional feedback about this call. These are customer reports, not
+              confirmed outcomes.
+            </p>
+            {reported ? (
+              <p>
+                Thank you. Your report helps us understand whether the shortlist
+                is useful.
+              </p>
+            ) : (
+              <div className="outcome-actions">
+                {(
+                  [
+                    ["contact_answered", "They answered"],
+                    ["contact_no_answer", "No answer"],
+                    ["contact_scheduled", "Appointment booked"],
+                  ] as const
+                ).map(([event, label]) => (
+                  <button
+                    key={event}
+                    disabled={sendingReport}
+                    onClick={async () => {
+                      setSendingReport(true);
+                      setReportError(false);
+                      const saved = await trackFunnel(event, {
+                        market: marketKey,
+                        job,
+                        businessId: contacted.id,
+                      });
+                      setSendingReport(false);
+                      setReported(saved);
+                      setReportError(!saved);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+                <button onClick={() => setContacted(null)}>Skip</button>
+                {reportError && (
+                  <p role="alert">
+                    We could not save that report. Please try again later.
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
       <div className="call-prep">
         <span className="prep-icon">↳</span>
         <div>
@@ -295,6 +390,15 @@ export default function CuratedShortlist({
           </span>
         </div>
       </div>
+      <p className="guide-links">
+        Prepare to hire:{" "}
+        <Link href="/guides/compare-plumbing-estimates">Compare estimates</Link>{" "}
+        ·{" "}
+        <Link href="/guides/expensive-plumbing-repair">
+          Assess a costly repair
+        </Link>{" "}
+        · <Link href="/guides/choose-a-plumber">Choose without pressure</Link>
+      </p>
     </section>
   );
 }

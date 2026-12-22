@@ -22,7 +22,7 @@ export default function Header() {
             Find my plumber
           </Link>
           <Link href="/methodology">Our approach</Link>
-          <Link href="/add-your-business">For plumbers</Link>
+          <Link href="/guides">Hiring guides</Link>
         </nav>
       </div>
     </header>

@@ -1,3 +1,5 @@
+import { normalizeJobEvidence } from "@/config/plumbing-job-evidence";
+import { supportedReviewReasons } from "./review-signals";
 import type { SynthesizedPlumber } from "./plumber-data";
 import type { ShortlistCandidate } from "./shortlist";
 import {
@@ -34,20 +36,23 @@ export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
           quotes.has(id) && (!positive || (quotes.get(id)?.rating ?? 0) >= 4),
       ),
     ).size;
-  const fairDealing = (p.synthesis?.strengthsEvidence ?? [])
-    .filter(
-      (c) =>
-        cited(c, true) >= 2 &&
-        !/dishonest|not.{0,12}(honest|transparent|upfront|fair)|lack.{0,12}transparen/i.test(
-          c.text,
-        ) &&
-        /upfront|up.front|no.up.?sell|no.pressure|honest|transparent|fair pric|repair.{0,25}replac/i.test(
-          c.text,
-        ),
-    )
-    .map((c) => c.text)
-    .filter((text) => !/_|themeCounts|[A-Za-z0-9]{20,}/.test(text))
-    .slice(0, 2);
+  const claimIds = new Set(
+    (p.synthesis?.strengthsEvidence ?? [])
+      .filter(
+        (c) =>
+          !/dishonest|not.{0,12}(honest|transparent|upfront|fair)/i.test(
+            c.text,
+          ) &&
+          /upfront|up.front|no.up.?sell|no.pressure|honest|transparent|fair pric|repair.{0,25}replac/i.test(
+            c.text,
+          ),
+      )
+      .flatMap((c) => c.supporting_review_ids ?? []),
+  );
+  const fairDealing = supportedReviewReasons(
+    Array.from(quotes.values()),
+    claimIds,
+  );
   const repeatedSalesConcern = [
     ...(p.synthesis?.redFlagsEvidence ?? []),
     ...(p.synthesis?.weaknessesEvidence ?? []),
@@ -64,7 +69,7 @@ export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
     (p.scores?.review_count_used ?? 0) >= 10;
   const concern = concerns.find(
     (s) =>
-      !/themeCounts|reviewConsistency|[A-Za-z0-9_-]{20,}|not enough|insufficient|\w+_\w+|\w+=/i.test(
+      !/dimension|\d+\s*[/]\s*100|\d+.?\d*%|themeCounts|reviewConsistency|[A-Za-z0-9_-]{20,}|not enough|insufficient|\w+_\w+|\w+=/i.test(
         s,
       ),
   );
@@ -90,11 +95,7 @@ export function shortlistData(p: SynthesizedPlumber): ShortlistCandidate {
     is24Hour: p.is24Hour,
     verdict: p.decision?.verdict ?? null,
     score: p.synthesis?.score ?? 0,
-    services: Object.fromEntries(
-      Object.entries(p.synthesis?.servicesMentioned ?? {}).map(
-        ([key, value]) => [key, value?.count ?? 0],
-      ),
-    ),
+    services: normalizeJobEvidence(p.synthesis?.servicesMentioned ?? {}),
     concern: concern ?? null,
     updated: newestReviewLabel(p),
     fairDealing,

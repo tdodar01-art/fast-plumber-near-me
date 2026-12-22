@@ -2,6 +2,10 @@
 
 October 23, 2026. Current product direction; supersedes the previous growth-first ingestion strategy. National scope is fixed.
 
+## Current scope clarification — October 23
+
+The user explicitly wants scalable curation of existing reviews. Customer interviews, firsthand job submissions and business-policy confirmation are optional enrichment, not dependencies or the primary growth engine. The sixth acquisition step is now deeper source-backed review analysis, including MPT if evidence exists; no invented firsthand story and no mandatory interview program. Public presentation leads with our interpretation and decision support, with supporting attribution available to inspect.
+
 ## Promise
 
 Find a good plumber for the right reasons: fair dealing, reliable work, clear estimates, repair advice without pressure. User's first-hand positive experience with MPT Plumbing Inc is the reference for the desired business behavior, not a blanket endorsement of its every service. Do not publish allegations about named competitors from conversation alone. Company size, ownership model, ad spend and star average are not proxies for integrity.
@@ -75,3 +79,15 @@ The initial preview had a legacy Plumber conversion type error. The follow-up la
 ## Evidence collection workflow — October 23
 
 Prepared `../editorial/EVIDENCE-WORKFLOW.md` and reusable customer-job and business-policy templates. They define attribution, consent, scope-matched estimate/bill comparison, source labels, moderation, privacy and corrections. MPT is the first pending case under the same national standard. This is an internal collection kit, not a live submission form or published endorsement; no external contact, Firestore writes or ranking changes performed.
+
+## Review-first growth implementation — October 23
+
+- Approved redesign merged through PR #12 and production Vercel deployment became Ready. Public homepage confirms the new curation experience.
+- Added bounded funnel event intake using the existing engagement collection, shortlist interactions, optional unverified call outcomes, referral-source session context and `/admin/funnel`. No persistent visitor ID or precise address in these events. Counts are event counts, not unique visitors or verified conversion rates; dashboard samples latest 2,000 engagement records.
+- Fixed a substantive recommendation defect: two resolvable citations did not necessarily support a model's whole fair-dealing claim. New shortlist reasons require the available positive excerpt text itself to describe relevant behavior across two differently named reviewers. The wording summarizes supported behavior rather than repeating unsupported model counts or promises. Review authenticity is not established by these checks. Current eligible general-shortlist markets decrease from 99 to 18; national directory remains intact.
+- Added evidence-derived decision briefs on ten existing market pages across five states. Nearby pages sometimes share a business; no claim of ten independent investigations. Read-only audit and exact cohort are recorded in `../audits/2026-10-23-curation-evidence.md`; rerun with `pnpm exec tsx scripts/audit-curation.ts` from the app directory.
+- Normalized legacy review-analysis job keys (for example toilet-repair/toilet) without summing overlapping counts.
+- Added three national hiring guides, internal market links, sitemap entries and a printable partner checklist/referral kit. The kit is ready to share; external outreach is not sent.
+- Sixth step revised per user: deepen existing-review curation, with source-gap auditing, rather than depending on interviews. Read-only live Firestore check confirms zero cached MPT reviews; recommendation remains withheld pending usable source evidence, with no negative verdict inferred. No paid scraping, workflow reactivation or scoring mutation launched.
+
+A live local API/database write smoke check succeeded using the `internal-qa` label, excluded from dashboard customer-event counts. Tests and build/deployment results for this growth batch are recorded in its PR.

@@ -216,3 +216,5 @@ The experiments system is already split brain/body across repos. The engine (jud
 ## October 23 curation follow-up
 
 Generic candidates for a second vertical: compact/bounded JSON artifact preparation and size guards (scripts/lib/json-artifact.js), shortlist evidence-confidence and operational/freshness gating. Keep these in the plumbing app until a second directory validates the abstraction. Plumbing job categories and call questions remain vertical configuration.
+
+Review-signal support checks, bounded funnel event intake and aggregate admin reporting are SHARED candidates. The job vocabulary and hiring-guide content are VERTICAL. The ten-market cohort is CONFIG. No extraction yet.
